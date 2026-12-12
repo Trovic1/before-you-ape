@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Before You Ape",
-  description: "Check any Solana token before you buy it.",
+  title: "Earned: a payslip for people paid in crypto",
+  description: "Turn your Solana wallet into a payslip: payments valued on the day you got them, in your own currency, verifiable onchain.",
 };
 
 export const viewport: Viewport = {

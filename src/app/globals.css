@@ -9,6 +9,7 @@
   --ok: #22c55e;
   --careful: #f59e0b;
   --avoid: #ef4444;
+  --accent: #a3e635;
 }
 
 @theme inline {
@@ -20,6 +21,7 @@
   --color-ok: var(--ok);
   --color-careful: var(--careful);
   --color-avoid: var(--avoid);
+  --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

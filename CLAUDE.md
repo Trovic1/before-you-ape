@@ -47,7 +47,8 @@ It is proof of income, not tax advice.
   never sent to the browser, never hardcoded, never logged. `.env*.local` is
   gitignored. `.env.example` lists variable names with empty values.
 - **Env vars:** `COINGECKO_API_KEY`, `COINGECKO_PLAN` (`demo` or `pro`),
-  `SOLANA_RPC_URL`, `NEXT_PUBLIC_SOLANA_RPC_URL`, `NEXT_PUBLIC_SITE_URL`.
+  `SOLANA_RPC_URL` (server only; the browser reaches it through `/api/rpc`),
+  `NEXT_PUBLIC_SITE_URL`.
 - **Never invent data.** A payment with no trustworthy price shows "No price"
   and is left out of totals, never guessed. No mock data in production code paths.
 - **Attribution:** every screen that shows CoinGecko data shows "Data provided

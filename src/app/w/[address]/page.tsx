@@ -25,11 +25,11 @@ async function Statement({ params }: { params: Promise<{ address: string }> }) {
 
 export default function Page({ params }: PageProps<"/w/[address]">) {
   return (
-    <div className="flex flex-1 flex-col bg-frame">
+    <div className="flex flex-1 flex-col bg-frame print:bg-white">
       <div className="bg-frame">
         <SiteHeader action="New payslip" />
       </div>
-      <main className="mx-auto w-full max-w-[1088px] flex-1 px-[var(--margin)] pb-24 pt-8 sm:pt-12">
+      <main className="mx-auto w-full max-w-[1088px] flex-1 px-[var(--margin)] pb-24 pt-8 sm:pt-12 print:max-w-none print:p-0">
         <Suspense fallback={<p className="text-[15px] text-muted">Loading…</p>}>
           <Statement params={params} />
         </Suspense>

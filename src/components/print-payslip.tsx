@@ -58,7 +58,7 @@ export function PrintPayslip({
         </div>
       </header>
 
-      <section className="mt-6 grid grid-cols-2 gap-6">
+      <section className="mt-5 grid grid-cols-2 gap-6">
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
           <dt className="text-muted">Prepared for</dt>
           <dd className="font-semibold">{holder || "Not given"}</dd>
@@ -81,7 +81,7 @@ export function PrintPayslip({
         </div>
       </section>
 
-      <div className="mt-6 grid grid-cols-2 gap-6">
+      <div className="mt-5 grid grid-cols-2 gap-6">
         <section>
           <h2 className="text-[11pt] font-semibold">By month</h2>
           <table className="mt-2 w-full">
@@ -146,7 +146,7 @@ export function PrintPayslip({
         </table>
       </section>
 
-      <section className="mt-6 grid break-inside-avoid grid-cols-[1fr_auto] gap-6 bg-surface p-4">
+      <section className="mt-5 break-inside-avoid bg-surface p-4">
         <div>
           <h2 className="text-[11pt] font-semibold">How to check this payslip</h2>
           {stampSignature && verifyUrl ? (
@@ -167,7 +167,7 @@ export function PrintPayslip({
         </div>
       </section>
 
-      <footer className="mt-4 text-[8pt] text-muted">
+      <footer className="mt-3 text-[7.5pt] text-muted">
         Each payment is valued at the CoinGecko price for its token in the hour it arrived, converted at that
         day&apos;s USD to {currency.toUpperCase()} rate. Swaps, payments from the wallet itself and payments the
         owner unticked are not counted. Price data provided by CoinGecko (coingecko.com). Proof of income received,

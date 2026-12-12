@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Letters } from "./interactions";
 
 const REPO = "https://github.com/Trovic1/before-you-ape";
 
@@ -28,6 +29,7 @@ export function SiteHeader({
         {action && (
           <Link
             href="/#start"
+            data-magnetic="0.3"
             className={`px-4 py-2 font-semibold transition-transform active:scale-[0.97] ${onBlue ? "bg-ink text-white hover:bg-navy" : "bg-blue text-white hover:bg-navy"}`}
           >
             {action}
@@ -70,8 +72,8 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
           </li>
         </ul>
       </div>
-      <p aria-hidden className={`display mt-10 ${compact ? "text-[18vw] sm:text-[12vw]" : "text-[37vw]"} -ml-[0.04em] leading-[0.72]`}>
-        Earned
+      <p className={`display mt-10 ${compact ? "text-[18vw] sm:text-[12vw]" : "text-[37vw]"} -ml-[0.04em] leading-[0.72]`}>
+        <Letters text="Earned" />
       </p>
     </footer>
   );

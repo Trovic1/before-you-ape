@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { currencyName } from "@/lib/currencies";
 import {
   formatAmount,
@@ -34,16 +35,25 @@ export function HeroCurrency() {
 
 export function HeroSample() {
   const { lines, linesCurrency: c } = useSample();
+  const [stamps, setStamps] = useState(0);
   return (
-    <div className="relative mx-[var(--margin)] -mt-6 mb-14 sm:ml-auto sm:mr-[calc(var(--margin)+16px)] sm:max-w-[460px] lg:absolute lg:bottom-14 lg:right-[calc(var(--margin)+24px)] lg:m-0 lg:w-[440px]">
-      <div className="mx-2 rotate-[2deg] sm:mx-0 lg:rotate-[5deg]">
+    <div className="relative mx-auto max-w-[440px] px-2 lg:mr-8 lg:px-0">
+      <div data-tilt="14" className="relative rotate-[2deg] lg:rotate-[4deg]">
+        <span aria-hidden className="glare" />
         <div className="shutter overflow-hidden">
           <PayslipSheet
             lines={lines}
             currency={c}
             holder={SAMPLE_WALLET}
             stamp={
-              <Stamp bottom="Example" className="[animation-delay:1.3s]" />
+              <button
+                type="button"
+                onClick={() => setStamps((n) => n + 1)}
+                aria-label="Stamp it again"
+                className="block rounded-full"
+              >
+                <Stamp key={stamps} bottom="Example" className={stamps ? "" : "[animation-delay:1.3s]"} />
+              </button>
             }
           />
         </div>
@@ -65,7 +75,8 @@ export function SampleShowcase() {
         data-reveal="0"
         className="w-[82vw] max-w-[420px] shrink-0 snap-start md:w-auto md:max-w-none"
       >
-        <div data-ui className="h-[300px] bg-paper p-6 text-ink">
+        <div data-ui data-tilt="10" className="relative h-[300px] bg-paper p-6 text-ink">
+                <span aria-hidden className="glare" />
           <p className="text-[16px] font-semibold">By month, in {name}</p>
           <div className="mt-6 flex h-[180px] items-end gap-6">
             {months.map((m) => (
@@ -95,7 +106,8 @@ export function SampleShowcase() {
         data-reveal="1"
         className="w-[82vw] max-w-[420px] shrink-0 snap-start md:w-auto md:max-w-none"
       >
-        <div data-ui className="h-[300px] bg-paper p-6 text-ink">
+        <div data-ui data-tilt="10" className="relative h-[300px] bg-paper p-6 text-ink">
+                <span aria-hidden className="glare" />
           <p className="text-[16px] font-semibold">
             {formatAmount(jup.amount)} {jup.symbol} received
           </p>
@@ -123,7 +135,8 @@ export function SampleShowcase() {
         data-reveal="2"
         className="w-[82vw] max-w-[420px] shrink-0 snap-start md:w-auto md:max-w-none"
       >
-        <div data-ui className="h-[300px] bg-paper p-6 text-ink">
+        <div data-ui data-tilt="10" className="relative h-[300px] bg-paper p-6 text-ink">
+                <span aria-hidden className="glare" />
           <p className="text-[16px] font-semibold">Not counted</p>
           <ul className="mt-4 flex flex-col gap-4 text-[16px]">
             <li className="flex gap-3">
@@ -160,7 +173,8 @@ export function SampleShowcase() {
         data-reveal="3"
         className="w-[82vw] max-w-[420px] shrink-0 snap-start md:w-auto md:max-w-none"
       >
-        <div data-ui className="h-[300px] bg-paper p-6 text-ink">
+        <div data-ui data-tilt="10" className="relative h-[300px] bg-paper p-6 text-ink">
+                <span aria-hidden className="glare" />
           <p className="text-[16px] font-semibold">Then and now</p>
           <div className="mt-6 grid grid-cols-2 gap-4">
             <div className="bg-surface p-4">

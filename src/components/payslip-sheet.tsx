@@ -36,7 +36,8 @@ export function PayslipSheet({
         <p className="text-[13px] text-muted">Received, valued on the day</p>
         <p className="display mt-1 text-[44px] tabular sm:text-[52px]">{formatMoney(s.total.local, currency)}</p>
         <p className="mt-1 text-[13px] tabular text-muted">
-          {formatMoney(s.total.usd, "usd")} · {s.total.count} payments
+          {currency !== "usd" && `${formatMoney(s.total.usd, "usd")} · `}
+          {s.total.count} payments
         </p>
       </div>
 
@@ -53,7 +54,7 @@ export function PayslipSheet({
               </td>
               <td className="py-2 text-right align-top">
                 {formatMoney(l.local, currency)}
-                <span className="block text-muted">{formatMoney(l.usd, "usd")}</span>
+                {currency !== "usd" && <span className="block text-muted">{formatMoney(l.usd, "usd")}</span>}
               </td>
             </tr>
           ))}

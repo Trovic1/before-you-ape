@@ -44,6 +44,7 @@ export function AddressForm({ initial = "", tone = "paper", id = "address" }: { 
         />
         <button
           type="submit"
+          data-magnetic="0.15"
           className={`px-6 py-4 text-[16px] font-semibold transition-[transform,background-color] duration-150 active:scale-[0.98] ${onBlue ? "bg-ink text-white hover:bg-navy" : "bg-blue text-white hover:bg-navy"}`}
         >
           Make my payslip

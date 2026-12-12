@@ -6,6 +6,7 @@ import {
   HeroSample,
   SampleShowcase,
 } from "@/components/home-sample";
+import { Interactions, Letters } from "@/components/interactions";
 import { Reveal } from "@/components/reveal";
 import { SampleProvider } from "@/components/sample-context";
 import { CURRENCIES } from "@/lib/currencies";
@@ -80,62 +81,47 @@ export default function Home() {
     <SampleProvider>
       <div className="flex flex-1 flex-col">
         <Reveal />
+        <Interactions />
 
-        {/* Hero: blue field over a black band; the payslip straddles the seam. */}
-        <section className="relative overflow-hidden bg-ink text-white">
-          <div className="bg-blue pb-16 lg:pb-40">
-            <SiteHeader tone="blue" />
-            <div className="px-[var(--margin)] pt-8 lg:pt-10">
-              <h1 className="display text-[clamp(4.5rem,15.5vw,15rem)] uppercase">
-                Proof <span className="normal-case italic">of</span> pay
-              </h1>
-              <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-12">
-                <div className="lg:col-span-6" id="start">
-                  <p className="max-w-[30ch] text-[clamp(1.375rem,1.1rem+0.9vw,1.875rem)] leading-snug">
-                    Six months of Solana payments, valued in your own currency
-                    on the day you were paid.
-                  </p>
-                  <div className="mt-8 max-w-xl">
-                    <AddressForm tone="blue" />
-                    <p className="mt-3 text-[16px] text-white/85">
-                      Read-only. Nothing to sign to see your payslip.
-                    </p>
-                    <HeroCurrency />
-                  </div>
+        {/* Hero: one blue field; a light follows the cursor, the payslip tilts toward it. */}
+        <section
+          data-spotlight
+          className="relative overflow-hidden bg-blue text-white"
+        >
+          <SiteHeader tone="blue" />
+          <div className="px-[var(--margin)] pb-16 pt-8 lg:pb-24 lg:pt-10">
+            <h1 className="display text-[clamp(4.5rem,15.5vw,15rem)] uppercase">
+              <Letters text="Proof" />{" "}
+              <Letters text="of" className="normal-case italic" />{" "}
+              <Letters text="pay" />
+            </h1>
+            <div className="mt-10 grid items-start gap-12 lg:mt-6 lg:grid-cols-12">
+              <div className="lg:col-span-6 lg:pt-10" id="start">
+                <p className="max-w-[30ch] text-[clamp(1.375rem,1.1rem+0.9vw,1.875rem)] leading-snug">
+                  Six months of Solana payments, valued in your own currency on
+                  the day you were paid.
+                </p>
+                <div className="mt-8 max-w-xl">
+                  <AddressForm tone="blue" />
+                  <HeroCurrency />
                 </div>
+                <a
+                  href="https://www.coingecko.com/en/api"
+                  target="_blank"
+                  rel="noopener"
+                  data-magnetic="0.25"
+                  className="glass glass-sheen mt-12 inline-flex items-center gap-3 rounded-full px-7 py-4"
+                >
+                  <span className="gradient-text display text-[30px] leading-none sm:text-[34px]">
+                    Built with CoinGecko API
+                  </span>
+                </a>
+              </div>
+              <div className="lg:col-span-5 lg:col-start-8">
+                <HeroSample />
               </div>
             </div>
           </div>
-          <div className="px-[var(--margin)] pb-14 pt-0 lg:min-h-[420px] lg:pt-10">
-            <p className="max-w-[34ch] pt-10 text-[18px] text-white/85 lg:pt-0">
-              For bounty winners, grantees and freelancers paid in crypto, who
-              still have to prove an income in their own money.
-            </p>
-            <ul className="mt-10 flex max-w-[52ch] flex-col gap-4 text-[18px] lg:max-w-[46%]">
-              <li>
-                <span className="font-semibold">Read from Solana.</span>{" "}
-                <span className="text-white/85">
-                  Every payment links to its transaction.
-                </span>
-              </li>
-              <li>
-                <span className="font-semibold">Priced by CoinGecko.</span>{" "}
-                <span className="text-white/85">
-                  The token&apos;s price in the hour it landed, and that
-                  day&apos;s exchange rate.
-                </span>
-              </li>
-              <li>
-                <span className="font-semibold">Stamped by you.</span>{" "}
-                <span className="text-white/85">
-                  One signature puts its fingerprint on Solana, so nobody can
-                  edit it.
-                </span>
-              </li>
-            </ul>
-          </div>
-          {/* The example payslip: crosses the seam on desktop, sits under the form on a phone. */}
-          <HeroSample />
         </section>
 
         <main className="flex flex-col">
@@ -207,7 +193,10 @@ export default function Home() {
                   </p>
                   <ol className="mt-8 flex flex-col gap-4 text-[16px]">
                     {steps.map(([what, time]) => (
-                      <li key={what} className="flex items-baseline gap-2">
+                      <li
+                        key={what}
+                        className="receipt-row -mx-3 flex items-baseline gap-2 px-3 py-1"
+                      >
                         <span>{what}</span>
                         <span
                           aria-hidden
@@ -247,19 +236,24 @@ export default function Home() {
                 the payslip says &ldquo;No price&rdquo; instead of guessing.
               </p>
             </div>
-            <div aria-hidden className="mt-16 flex w-max drift">
-              {[0, 1].map((k) => (
-                <p
-                  key={k}
-                  className="display flex shrink-0 gap-12 pr-12 text-[clamp(4rem,9vw,9rem)] whitespace-nowrap"
-                >
-                  {band.map((b, i) => (
-                    <span key={b} className={i % 2 ? "text-blue" : "text-ink"}>
-                      {b}
-                    </span>
-                  ))}
-                </p>
-              ))}
+            <div className="drift-wrap mt-16">
+              <div aria-hidden className="flex w-max drift">
+                {[0, 1].map((k) => (
+                  <p
+                    key={k}
+                    className="display flex shrink-0 gap-12 pr-12 text-[clamp(4rem,9vw,9rem)] whitespace-nowrap"
+                  >
+                    {band.map((b, i) => (
+                      <span
+                        key={b}
+                        className={i % 2 ? "text-blue" : "text-ink"}
+                      >
+                        {b}
+                      </span>
+                    ))}
+                  </p>
+                ))}
+              </div>
             </div>
           </section>
 
@@ -302,7 +296,8 @@ export default function Home() {
               <a
                 href="#start"
                 data-reveal="2"
-                className="display group block bg-blue px-6 pb-6 pt-10 text-[clamp(5rem,16vw,15rem)] uppercase text-white transition-colors hover:bg-navy lg:col-span-7"
+                data-tilt="6"
+                className="display group relative block bg-blue px-6 pb-6 pt-10 text-[clamp(5rem,16vw,15rem)] uppercase text-white transition-colors hover:bg-navy lg:col-span-7"
               >
                 <span className="inline-block transition-transform duration-300 ease-[var(--ease-out)] group-hover:translate-x-3">
                   Prove

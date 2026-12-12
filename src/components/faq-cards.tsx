@@ -28,8 +28,8 @@ export function FaqCards({ items }: { items: Faq[] }) {
               setOpen(n);
               document.getElementById(`${base}-t${n}`)?.focus();
             }}
-            className={`px-4 pb-3 pt-3 text-left text-[16px] transition-colors ${
-              open === i ? "bg-blue font-semibold text-white" : "bg-surface text-ink hover:bg-edge"
+            className={`px-4 pb-3 pt-3 text-left text-[16px] transition-[transform,background-color,color] duration-300 ${
+              open === i ? "bg-blue font-semibold text-white" : "bg-surface text-ink hover:-translate-y-1 hover:bg-edge"
             }`}
           >
             {f.q}

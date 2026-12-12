@@ -54,7 +54,13 @@ export function VerifyView({ signature, lineKeys }: { signature: string; lineKey
       })) as ParsedTransactionWithMeta | null;
       const stampTx = readStampTx(tx);
       if (!stampTx) {
-        set({ read: "fail", error: "This transaction isn't an Earned stamp, or it hasn't confirmed yet." });
+        set({
+          read: "fail",
+          scan: "unknown",
+          facts: "unknown",
+          values: "unknown",
+          error: "This transaction isn't an Earned stamp, or it hasn't confirmed yet.",
+        });
         return;
       }
       set({ read: "pass", stampTx });
@@ -158,7 +164,14 @@ export function VerifyView({ signature, lineKeys }: { signature: string; lineKey
         )}
 
         <ol className="mt-8 flex flex-col gap-3 text-[15px]">
-          <Step state={s.read} label="Stamp found on Solana, signed by the wallet it covers" />
+          <Step
+            state={s.read}
+            label={
+              s.read === "fail"
+                ? "No Earned stamp in this transaction"
+                : "Stamp found on Solana, signed by the wallet it covers"
+            }
+          />
           <Step
             state={s.scan}
             label={
@@ -192,7 +205,7 @@ export function VerifyView({ signature, lineKeys }: { signature: string; lineKey
             {s.error}
           </p>
         )}
-        {failed && !s.error && (
+        {failed && (
           <p role="alert" className="mt-6 text-[17px] font-semibold text-red">
             Don&apos;t rely on this payslip. Ask the person for a new one.
           </p>

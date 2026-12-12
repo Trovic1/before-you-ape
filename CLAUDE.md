@@ -1,18 +1,38 @@
 @AGENTS.md
 
-# Before You Ape
+# Earned: a payslip for people paid in crypto
 
 Built for the Superteam x CoinGecko Long Tail hackathon, Consumer Apps track.
 Submission deadline: Dec 15 2026, 23:59 UTC. Solo build on a low-powered PC:
 keep dependencies light and never leave long-running processes (dev servers,
-watchers) going.
+watchers) going. (The repo is still named before-you-ape, from an earlier idea.)
 
 ## What the app does
 
-A new crypto user pastes a Solana token address (or connects their wallet) and
-gets one verdict, LOOKS OK / BE CAREFUL / AVOID, with 3 to 6 plain-English
-reasons, every one backed by real data. Then they can swap through Jupiter with
-a price-impact warning, or share the verdict.
+Someone paid onchain (Superteam bounties, grants, freelance work) pastes or
+connects a Solana wallet. The app:
+
+1. Finds incoming payments from the last 180 days: transactions where the wallet
+   received tokens or SOL and sent nothing back. Swaps are excluded; users can
+   untick anything that is not income.
+2. Values each payment at the hour it arrived, in USD and a local currency
+   (NGN, INR, KES, ...), using CoinGecko onchain pool candles for long-tail
+   tokens and USDC's price in that currency for the exchange rate. Shows
+   today's value next to it.
+3. Builds a monthly statement (totals by month, token and sender, each line
+   linking to its transaction) that downloads as a PDF.
+4. Anchors the statement: the owner signs a Memo transaction holding the
+   statement's SHA-256 fingerprint, and a verify page rebuilds the statement
+   from the chain and CoinGecko and checks it matches.
+
+It is proof of income, not tax advice.
+
+## Code layout
+
+- `src/lib/coingecko/`: typed CoinGecko client (injectable fetch, zod schemas).
+- `src/lib/pricing.ts`: price-at-time and exchange-rate logic, pure and tested.
+- `src/lib/__fixtures__/`: real API responses for tests. Never put keys here.
+- `src/server/`: server-only wiring (env, `use cache` wrappers).
 
 ## Rules
 
@@ -28,8 +48,8 @@ a price-impact warning, or share the verdict.
   gitignored. `.env.example` lists variable names with empty values.
 - **Env vars:** `COINGECKO_API_KEY`, `COINGECKO_PLAN` (`demo` or `pro`),
   `SOLANA_RPC_URL`, `NEXT_PUBLIC_SOLANA_RPC_URL`, `NEXT_PUBLIC_SITE_URL`.
-- **Never invent data.** A missing or null field shows "Unknown" and counts
-  neither for nor against the token. No mock data in production code paths.
+- **Never invent data.** A payment with no trustworthy price shows "No price"
+  and is left out of totals, never guessed. No mock data in production code paths.
 - **Attribution:** every screen that shows CoinGecko data shows "Data provided
   by CoinGecko" linked to https://www.coingecko.com, close to the data.
 - **Plain English** in the UI. Any crypto term gets a one-line explanation.

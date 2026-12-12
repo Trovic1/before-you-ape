@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Letters } from "./interactions";
 
-const REPO = "https://github.com/Trovic1/before-you-ape";
+const REPO = "https://github.com/Trovic1/paystub";
 
 /** The site bar. `tone="blue"` sits on the blue hero field; `paper` on white. */
 export function SiteHeader({

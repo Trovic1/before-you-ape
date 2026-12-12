@@ -5,7 +5,7 @@
 Built for the Superteam x CoinGecko Long Tail hackathon, Consumer Apps track.
 Submission deadline: Dec 15 2026, 23:59 UTC. Solo build on a low-powered PC:
 keep dependencies light and never leave long-running processes (dev servers,
-watchers) going. (The repo is still named before-you-ape, from an earlier idea.)
+watchers) going.
 
 ## What the app does
 

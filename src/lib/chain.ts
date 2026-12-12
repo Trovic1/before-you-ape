@@ -127,7 +127,7 @@ export async function scanPayments(
   const bySig = new Map<string, ConfirmedSignatureInfo>();
   for (const l of lists) {
     if (l.truncated) truncated = true;
-    for (const s of l.sigs) if (!s.err) bySig.set(s.signature, s);
+    for (const s of l.sigs) if (!s.err && (s.blockTime ?? 0) <= now) bySig.set(s.signature, s);
   }
 
   let sigs = [...bySig.values()].sort((a, b) => (b.blockTime ?? 0) - (a.blockTime ?? 0));

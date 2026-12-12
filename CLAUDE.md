@@ -58,3 +58,21 @@ It is proof of income, not tax advice.
 - **Domain logic** lives in `src/lib` as small typed functions with Vitest tests.
 - **After each task:** run `pnpm lint`, `pnpm typecheck` and `pnpm test`, fix
   failures, commit with a clear message, and give a 3-line summary.
+
+## Design workflow (the owner's standing rule for every website)
+
+Follow Joanna Stoffregen's "9 Claude skills for websites" process on every page:
+
+- **Skills:** Frontend Design (anthropics/skills), Taste (design-taste-frontend),
+  Impeccable, UI UX Pro Max for the look; GSAP skills and Emil Kowalski's skills
+  for motion; Three.js skills, ThreeUI and Meng To's Skills only where 3D or a
+  special effect earns its place.
+- **Before code:** write a short design plan (one display font and one body
+  font, 4 to 6 colours, each section's layout, the ONE moment that should feel
+  special, and a reference site studied for feel, not copied). Show it and wait
+  for the owner's OK.
+- **Rules:** real images or clear placeholders; no made-up logos, numbers or
+  reviews; animation only where it adds something, respecting "reduce motion";
+  must look good on a phone.
+- **After building:** review with Impeccable, fix what it finds, and show
+  screenshots at desktop and phone width. Check reduce motion before sharing.

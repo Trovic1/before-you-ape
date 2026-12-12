@@ -1,6 +1,6 @@
-# Earned: proof of pay for people paid in crypto
+# Paystub: proof of pay for people paid in crypto
 
-Freelancers, bounty winners and grantees paid on Solana still have to prove an income to a landlord, a bank or a visa office, in their own currency. Earned turns a wallet into a payslip:
+Freelancers, bounty winners and grantees paid on Solana still have to prove an income to a landlord, a bank or a visa office, in their own currency. Paystub turns a wallet into a payslip:
 
 1. **Paste a wallet.** It finds every payment that came in over the last 3 or 6 months. Swaps, transfers from yourself and dust spam are set aside, each with the reason, and you can tick any of them back in.
 2. **Every payment is priced at the hour it arrived**, then converted at that day's rate into any of 45 currencies (naira, euro, yen, pound, franc, peso, rupee and more). Your currency is picked up from your browser, and you can change it.
@@ -27,7 +27,7 @@ A payment with no trustworthy price says "No price" and is left out of totals; n
 
 - **Reading:** the wallet's history is read in the visitor's browser through a small relay (`/api/rpc`) that forwards only read methods and the one send method, to a private RPC.
 - **Finding income:** `src/lib/payments.ts` reads balance changes in each transaction: tokens or SOL in, nothing out, not a swap.
-- **Stamping:** the owner signs a Memo program transaction: `earned:v1 f=<sha256> c=<currency> p=<days> t=<end> l=<local total> u=<usd cents> n=<count>`. The fingerprint covers chain facts only (wallet, period, and each counted payment's signature, mint, raw amount and time), so it can be checked for as long as Solana exists.
+- **Stamping:** the owner signs a Memo program transaction: `paystub:v1 f=<sha256> c=<currency> p=<days> t=<end> l=<local total> u=<usd cents> n=<count>`. The fingerprint covers chain facts only (wallet, period, and each counted payment's signature, mint, raw amount and time), so it can be checked for as long as Solana exists.
 - **Checking:** `/v/<signature>` reads the stamp, confirms the wallet that signed it is the wallet it covers, reads the payments again, compares the fingerprint, and re-prices the totals with CoinGecko (within 2%, since a candle can be revised).
 
 ## Run it

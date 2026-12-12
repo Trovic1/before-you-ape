@@ -29,7 +29,7 @@ export function PayslipSheet({
             {holder} · {formatDate(first)} to {formatDate(last)}
           </p>
         </div>
-        <p className="text-right text-[13px] font-semibold">Earned</p>
+        <p className="text-right text-[13px] font-semibold">Paystub</p>
       </div>
 
       <div className="mt-5 bg-surface p-4">

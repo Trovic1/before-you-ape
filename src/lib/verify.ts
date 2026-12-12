@@ -4,7 +4,7 @@ import { MEMO_PROGRAM_ID, parseMemo, type Stamp } from "./anchor";
 export type StampTx = { stamp: Stamp; owner: string; stampedAt: number | null };
 
 /**
- * Reads an Earned stamp from a parsed transaction: the memo must be ours and the
+ * Reads a Paystub stamp from a parsed transaction: the memo must be ours and the
  * wallet that paid for and signed it is the payslip's owner.
  */
 export function readStampTx(tx: ParsedTransactionWithMeta | null): StampTx | null {

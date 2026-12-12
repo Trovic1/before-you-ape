@@ -17,7 +17,7 @@ export function SiteHeader({
       className={`relative z-10 flex items-center justify-between gap-4 px-[var(--margin)] py-4 print:hidden ${onBlue ? "text-white" : "text-ink"}`}
     >
       <Link href="/" className="display text-[32px] leading-none">
-        Earned
+        Paystub
       </Link>
       <nav aria-label="Main" className="flex items-center gap-5 text-[15px]">
         <Link href="/#how" className="hidden underline-offset-4 hover:underline sm:inline">
@@ -72,8 +72,8 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
           </li>
         </ul>
       </div>
-      <p className={`display mt-10 ${compact ? "text-[18vw] sm:text-[12vw]" : "text-[37vw]"} -ml-[0.04em] leading-[0.72]`}>
-        <Letters text="Earned" />
+      <p className={`display mt-10 ${compact ? "whitespace-nowrap text-[15vw] sm:text-[12vw]" : "whitespace-nowrap text-[33vw]"} -ml-[0.04em] leading-[0.72]`}>
+        <Letters text="Paystub" />
       </p>
     </footer>
   );

@@ -5,7 +5,7 @@ import { AddressForm } from "@/components/address-form";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
 import { StatementView } from "@/components/statement-view";
 
-export const metadata: Metadata = { title: "Your payslip · Earned" };
+export const metadata: Metadata = { title: "Your payslip · Paystub" };
 
 async function Statement({ params }: { params: Promise<{ address: string }> }) {
   const { address } = await params;

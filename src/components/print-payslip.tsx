@@ -53,7 +53,7 @@ export function PrintPayslip({
           </p>
         </div>
         <div className="text-right">
-          <p className="display text-[18pt] leading-none">Earned</p>
+          <p className="display text-[18pt] leading-none">Paystub</p>
           <p className="mt-1 text-[8pt] text-muted">Income statement from the Solana blockchain</p>
         </div>
       </header>

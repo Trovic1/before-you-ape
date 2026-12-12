@@ -4,7 +4,7 @@ import type { Payment } from "./payments";
 
 /** The SPL Memo program (v2). */
 export const MEMO_PROGRAM_ID = "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr";
-export const MEMO_PREFIX = "earned:v1";
+export const MEMO_PREFIX = "paystub:v1";
 
 /** What a stamp commits to. Facts come from Solana; totals are as shown when stamped. */
 export type Stamp = {
@@ -44,7 +44,7 @@ export async function factsHash(wallet: string, period: PeriodDays, to: number, 
   return sha256Hex(canonicalFacts(wallet, period, to, lines));
 }
 
-/** "earned:v1 f=<hash> c=ngn p=180 t=1797000000 l=662242 u=48863 n=4" */
+/** "paystub:v1 f=<hash> c=ngn p=180 t=1797000000 l=662242 u=48863 n=4" */
 export function buildMemo(s: Stamp): string {
   return [
     MEMO_PREFIX,
@@ -61,7 +61,7 @@ export function buildMemo(s: Stamp): string {
 /** Parses a memo written by buildMemo; null for anything else. */
 export function parseMemo(memo: string): Stamp | null {
   // The memo program logs "Memo (len N): \"...\"" in some RPC views; accept the bare text inside.
-  const m = memo.match(/earned:v1( [a-z]=[^\s"]+)+/);
+  const m = memo.match(/paystub:v1( [a-z]=[^\s"]+)+/);
   if (!m) return null;
   const kv = Object.fromEntries(
     m[0]

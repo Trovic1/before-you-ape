@@ -187,7 +187,7 @@ export default function Home() {
                   className="mx-auto max-w-[520px] bg-paper px-6 pb-10 pt-8 sm:px-10"
                   style={{ clipPath: zigzag(40) }}
                 >
-                  <p className="display text-center text-[40px]">Earned</p>
+                  <p className="display text-center text-[40px]">Paystub</p>
                   <p className="mt-1 text-center text-[14px] text-muted">
                     One payslip, itemised
                   </p>

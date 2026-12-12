@@ -25,7 +25,7 @@ describe("fingerprint", () => {
     expect(await factsHash("W", 180, 1797000000, [a, { ...b, amountRaw: "1500000001" }])).not.toBe(h);
     expect(await factsHash("W", 90, 1797000000, [a, b])).not.toBe(h);
     expect(await factsHash("X", 180, 1797000000, [a, b])).not.toBe(h);
-    expect(canonicalFacts("W", 180, 1, [])).toBe("earned:v1\nW\n180\n1");
+    expect(canonicalFacts("W", 180, 1, [])).toBe("paystub:v1\nW\n180\n1");
   });
 });
 

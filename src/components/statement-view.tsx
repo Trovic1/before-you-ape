@@ -314,7 +314,7 @@ function Statement({ address }: { address: string }) {
                 <button
                   onClick={() =>
                     download(
-                      `earned-${address.slice(0, 6)}-${currency}.csv`,
+                      `paystub-${address.slice(0, 6)}-${currency}.csv`,
                       toCsv(lines, counted, currency, names),
                       "text/csv;charset=utf-8",
                     )

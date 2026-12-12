@@ -15,7 +15,7 @@ const sans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Earned: proof of pay for people paid in crypto",
+  title: "Paystub: proof of pay for people paid in crypto",
   description:
     "Turn six months of Solana payments into a payslip a landlord, bank or visa office will accept: valued in your currency on the day you were paid, stamped on Solana.",
 };

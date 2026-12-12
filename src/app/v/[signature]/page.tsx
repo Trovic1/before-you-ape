@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
 import { VerifyView } from "@/components/verify-view";
 
-export const metadata: Metadata = { title: "Check a payslip · Earned" };
+export const metadata: Metadata = { title: "Check a payslip · Paystub" };
 
 const SIGNATURE = /^[1-9A-HJ-NP-Za-km-z]{64,90}$/;
 

@@ -59,7 +59,7 @@ export function VerifyView({ signature, lineKeys }: { signature: string; lineKey
           scan: "unknown",
           facts: "unknown",
           values: "unknown",
-          error: "This transaction isn't an Earned stamp, or it hasn't confirmed yet.",
+          error: "This transaction isn't a Paystub stamp, or it hasn't confirmed yet.",
         });
         return;
       }
@@ -168,7 +168,7 @@ export function VerifyView({ signature, lineKeys }: { signature: string; lineKey
             state={s.read}
             label={
               s.read === "fail"
-                ? "No Earned stamp in this transaction"
+                ? "No Paystub stamp in this transaction"
                 : "Stamp found on Solana, signed by the wallet it covers"
             }
           />

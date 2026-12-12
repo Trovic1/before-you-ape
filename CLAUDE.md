@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Earned: a payslip for people paid in crypto
+# Paystub: a payslip for people paid in crypto
 
 Built for the Superteam x CoinGecko Long Tail hackathon, Consumer Apps track.
 Submission deadline: Dec 15 2026, 23:59 UTC. Solo build on a low-powered PC:

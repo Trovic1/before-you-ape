@@ -9,17 +9,28 @@ Freelancers, bounty winners and grantees paid on Solana still have to prove an i
 
 It is proof of income received, not tax advice.
 
+**Live:** https://paystub-sol.vercel.app
+
+| Home | Payslip |
+| --- | --- |
+| ![Home page](docs/screenshots/home.png) | ![A payslip in Nigerian naira](docs/screenshots/payslip.png) |
+| **The A4 PDF** | **On a phone** |
+| ![The printed payslip](docs/screenshots/pdf.png) | ![Home page on a phone](docs/screenshots/phone.png) |
+
 ## How CoinGecko API is used
 
 All calls run on the server (`src/server/`); the key never reaches the browser.
 
 | Endpoint | What for |
 | --- | --- |
-| `/onchain/networks/solana/tokens/multi/{addresses}` | Token names, symbols and today's price, up to 30 tokens per call |
-| `/onchain/networks/solana/tokens/{address}/pools` | The most liquid pools for each token |
-| `/onchain/networks/solana/pools/{pool}/ohlcv/hour` | Hourly candles, so each payment gets the price of the hour it landed, falling back across pools and never using a pool younger than the payment |
+| `/onchain/networks/solana/tokens/multi/{addresses}` | Token names, symbols, today's price and the token's CoinGecko coin id, up to 30 tokens per call |
+| `/coins/{id}/market_chart/range` | For listed coins (SOL, USDC, USDT, JUP...), the coin's own hourly USD price, fetched in fixed 60-day blocks so each payment gets the price of the hour it landed |
+| `/onchain/networks/solana/tokens/{address}/pools` | For long-tail tokens with no coin id, the most liquid pools |
+| `/onchain/networks/solana/pools/{pool}/ohlcv/hour` | Hourly pool candles for those long-tail tokens, falling back across pools and never using a pool younger than the payment |
 | `/coins/usd-coin/market_chart/range` | USDC in the chosen currency and in USD by day, which gives that day's exchange rate |
 | `/simple/supported_vs_currencies` | Used once to choose the 45 national currencies offered |
+
+Why listed coins skip the pools: USDC's top Solana pools by reported liquidity turned out to be days-old scam pools with faked reserves, which priced USDC near zero. A coin's own price history can't be gamed that way, so pools are only used where nothing better exists.
 
 A payment with no trustworthy price says "No price" and is left out of totals; nothing is guessed. Responses are cached with Next.js `use cache` (closed candles forever, open ones for minutes), so repeat scans and the public check page cost little.
 

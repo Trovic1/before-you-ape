@@ -103,12 +103,48 @@ export function usdToFiatSeries(usdcInFiat: Candle[], usdcInUsd: Candle[]): Cand
   return out;
 }
 
-/** The fiat-per-USD rate at `ts`: latest at or before, else the first after within MAX_FX_AGE. */
-export function rateAt(series: Candle[], ts: number): PricePoint | null {
-  const before = priceAt(series, ts, MAX_FX_AGE);
+/** A coin's hourly price must be this close to the payment to be trusted. */
+export const MAX_COIN_PRICE_AGE = 3 * HOUR;
+/** CoinGecko returns hourly prices for ranges up to 90 days; fetch in fixed 60-day blocks. */
+export const COIN_BLOCK = 60 * DAY;
+
+/** Fixed, cacheable [from, to] blocks covering every timestamp, ending no later than `now`. */
+export function coinBlocks(timestamps: number[], now: number): Array<[number, number]> {
+  const ids = [...new Set(timestamps.map((t) => Math.floor(t / COIN_BLOCK)))].sort((a, b) => a - b);
+  return ids.map((id) => [id * COIN_BLOCK - DAY, Math.min((id + 1) * COIN_BLOCK + DAY, now)]);
+}
+
+/**
+ * USD price of a CoinGecko-listed coin at each timestamp, from its own hourly
+ * price history (not from DEX pools, whose liquidity figures can be faked).
+ */
+export async function priceCoinAt(
+  getRange: (from: number, to: number) => Promise<Candle[]>,
+  timestamps: number[],
+  now: number,
+): Promise<Map<number, PricePoint>> {
+  const prices = new Map<number, PricePoint>();
+  const unique = [...new Set(timestamps)];
+  if (unique.length === 0) return prices;
+  const series = (await Promise.all(coinBlocks(unique, now).map(([a, b]) => getRange(a, b)))).flat();
+  for (const ts of unique) {
+    const p = nearestPrice(series, ts, MAX_COIN_PRICE_AGE);
+    if (p) prices.set(ts, p);
+  }
+  return prices;
+}
+
+/** The latest point at or before `ts`, else the first after, within `maxAge`. */
+export function nearestPrice(series: Candle[], ts: number, maxAge: number): PricePoint | null {
+  const before = priceAt(series, ts, maxAge);
   if (before) return before;
   let after: Candle | null = null;
   for (const c of series) if (c.t > ts && (after === null || c.t < after.t)) after = c;
-  if (after && after.t - ts <= MAX_FX_AGE) return { price: after.close, at: after.t };
+  if (after && after.t - ts <= maxAge && after.close > 0) return { price: after.close, at: after.t };
   return null;
+}
+
+/** The fiat-per-USD rate at `ts`: latest at or before, else the first after within MAX_FX_AGE. */
+export function rateAt(series: Candle[], ts: number): PricePoint | null {
+  return nearestPrice(series, ts, MAX_FX_AGE);
 }

@@ -44,9 +44,11 @@ export function valuePayments(
   return payments.map((p) => {
     const meta = tokens.get(p.mint);
     const price = priceAt(p.mint, p.blockTime);
-    const usd = price ? money(p.amount * price.price) : null;
+    const exactUsd = price ? p.amount * price.price : null;
+    const usd = exactUsd !== null ? money(exactUsd) : null;
     const fxRate = rateAt(p.blockTime);
-    const local = usd !== null && fxRate !== null ? money(usd * fxRate) : null;
+    // Convert before rounding, so small amounts are not lost (0.0025 USD is about 3.6 NGN, not 0).
+    const local = exactUsd !== null && fxRate !== null ? money(exactUsd * fxRate) : null;
     const usdNow = meta?.priceUsdNow != null ? money(p.amount * meta.priceUsdNow) : null;
 
     let note: string | null = null;

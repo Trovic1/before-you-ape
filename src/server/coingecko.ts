@@ -45,6 +45,16 @@ export async function getTokens(addresses: string[]): Promise<TokenInfo[]> {
     .catch((e) => notFoundAs(e, []));
 }
 
+/** A coin's USD prices over one fixed block (hourly for blocks under 90 days). */
+export async function getCoinRange(coinId: string, from: number, to: number): Promise<Candle[]> {
+  "use cache";
+  if (to < Date.now() / 1000 - 2 * 3600) cacheLife("max");
+  else cacheLife("minutes");
+  return coingecko()
+    .getCoinPriceRange(coinId, "usd", from, to)
+    .catch((e) => notFoundAs(e, []));
+}
+
 /** Daily USDC prices in a currency between two day-aligned times. */
 export async function getUsdcRange(vsCurrency: string, from: number, to: number): Promise<Candle[]> {
   "use cache";

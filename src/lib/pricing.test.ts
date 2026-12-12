@@ -3,8 +3,12 @@ import {
   DAY,
   HOUR,
   MAX_TOKEN_PRICE_AGE,
+  COIN_BLOCK,
   candidatePools,
+  coinBlocks,
+  nearestPrice,
   priceAt,
+  priceCoinAt,
   priceTokenAt,
   rateAt,
   usdToFiatSeries,
@@ -142,5 +146,44 @@ describe("usdToFiatSeries and rateAt", () => {
 
   it("returns null far outside the series", () => {
     expect(rateAt(series, T0 + 365 * DAY)).toBeNull();
+  });
+});
+
+describe("coinBlocks", () => {
+  it("groups timestamps into fixed blocks, each padded a day and capped at now", () => {
+    const b = Math.floor(T0 / COIN_BLOCK);
+    const blocks = coinBlocks([T0, T0 + HOUR, T0 - COIN_BLOCK], T0 + DAY);
+    expect(blocks).toEqual([
+      [(b - 1) * COIN_BLOCK - DAY, b * COIN_BLOCK + DAY],
+      [b * COIN_BLOCK - DAY, T0 + DAY],
+    ]);
+    for (const [from, to] of blocks) expect(to - from).toBeLessThan(90 * DAY);
+  });
+});
+
+describe("priceCoinAt", () => {
+  it("prices each time from the coin's own hourly series", async () => {
+    const calls: Array<[number, number]> = [];
+    const series: Candle[] = [
+      { t: T0 - 20 * 60, close: 1.0002 },
+      { t: T0 + 40 * 60, close: 0.9999 },
+    ];
+    const prices = await priceCoinAt(
+      async (a, b) => {
+        calls.push([a, b]);
+        return series;
+      },
+      [T0, T0, T0 + 10 * HOUR],
+      T0 + DAY,
+    );
+    expect(calls).toHaveLength(1);
+    expect(prices.get(T0)).toEqual({ price: 1.0002, at: T0 - 20 * 60 });
+    // Ten hours from the nearest point: too far to trust.
+    expect(prices.has(T0 + 10 * HOUR)).toBe(false);
+  });
+
+  it("uses the next point when nothing comes before", () => {
+    expect(nearestPrice([{ t: T0 + 600, close: 2 }], T0, HOUR)).toEqual({ price: 2, at: T0 + 600 });
+    expect(nearestPrice([{ t: T0 + 2 * HOUR, close: 2 }], T0, HOUR)).toBeNull();
   });
 });

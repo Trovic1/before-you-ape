@@ -1,8 +1,8 @@
 import "server-only";
-import { DAY, priceTokenAt, rateAt, usdToFiatSeries, type PricePoint } from "@/lib/pricing";
+import { DAY, priceCoinAt, priceTokenAt, rateAt, usdToFiatSeries, type PricePoint } from "@/lib/pricing";
 import { valuePayments, type Currency, type TokenMeta, type ValuedPayment } from "@/lib/valuation";
 import type { Payment } from "@/lib/payments";
-import { getHourlyCandles, getTokenPools, getTokens, getUsdcRange } from "./coingecko";
+import { getCoinRange, getHourlyCandles, getTokenPools, getTokens, getUsdcRange } from "./coingecko";
 
 /** Most distinct tokens priced per request, to stay inside API limits. */
 export const MAX_MINTS = 60;
@@ -46,16 +46,21 @@ export async function valueWalletPayments(payments: Payment[], currency: Currenc
   const mints = [...counts.keys()].sort((a, b) => counts.get(b)! - counts.get(a)!);
   const priced = mints.slice(0, MAX_MINTS);
 
-  const [tokenInfo, priceMaps] = await Promise.all([
-    getTokens(priced),
-    pooled(priced, 3, (mint) =>
-      priceTokenAt(
-        cachedSource,
-        mint,
-        payments.filter((p) => p.mint === mint).map((p) => p.blockTime),
-      ),
-    ),
-  ]);
+  const tokenInfo = await getTokens(priced);
+  const coinIds = new Map(tokenInfo.filter((t) => t.coinId).map((t) => [t.address, t.coinId!]));
+  const now = Math.floor(Date.now() / 1000);
+
+  // Listed coins (SOL, USDC, USDT, JUP...) are priced from CoinGecko's own price
+  // history. Only unlisted long-tail tokens fall back to DEX pool candles.
+  const priceMaps = await pooled(priced, 3, async (mint) => {
+    const times = payments.filter((p) => p.mint === mint).map((p) => p.blockTime);
+    const coinId = coinIds.get(mint);
+    if (coinId) {
+      const prices = await priceCoinAt((a, b) => getCoinRange(coinId, a, b), times, now);
+      if (prices.size > 0) return { prices };
+    }
+    return priceTokenAt(cachedSource, mint, times);
+  });
 
   const byMint = new Map<string, Map<number, PricePoint>>();
   priced.forEach((m, i) => byMint.set(m, priceMaps[i].prices));

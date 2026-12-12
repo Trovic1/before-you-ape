@@ -33,6 +33,12 @@ const priceAt = (mint: string, t: number) => (mint in prices ? { price: prices[m
 const rateAt = (t: number) => (t < DEC1 ? 1500 : 1600);
 
 describe("valuePayments", () => {
+  it("converts to local currency before rounding, so small amounts are not lost", () => {
+    const [v] = valuePayments([pay({ amount: 0.0025 })], priceAt, rateAt, tokens);
+    expect(v.usd).toBe(0);
+    expect(v.local).toBe(3.75);
+  });
+
   it("values a payment in USD and local currency at the time received", () => {
     const [v] = valuePayments([pay({ amount: 250 })], priceAt, rateAt, tokens);
     expect(v).toMatchObject({ symbol: "USDC", usd: 250, fxRate: 1500, local: 375000, usdNow: 250, includedByDefault: true, note: null });

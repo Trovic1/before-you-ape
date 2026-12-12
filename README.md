@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Earned: proof of pay for people paid in crypto
 
-## Getting Started
+Freelancers, bounty winners and grantees paid on Solana still have to prove an income to a landlord, a bank or a visa office, in their own currency. Earned turns a wallet into a payslip:
 
-First, run the development server:
+1. **Paste a wallet.** It finds every payment that came in over the last 3 or 6 months. Swaps, transfers from yourself and dust spam are set aside, each with the reason, and you can tick any of them back in.
+2. **Every payment is priced at the hour it arrived**, then converted at that day's rate into any of 45 currencies (naira, euro, yen, pound, franc, peso, rupee and more). Your currency is picked up from your browser, and you can change it.
+3. **You get a payslip:** totals, monthly average, months with income, payers (you can name them), every payment linked to its transaction. Download it as an A4 PDF or a CSV.
+4. **Stamp it on Solana.** You sign one memo transaction holding the payslip's fingerprint. The PDF carries a link that anyone can open to rebuild the payslip from the blockchain and CoinGecko and see it matches.
+
+It is proof of income received, not tax advice.
+
+## How CoinGecko API is used
+
+All calls run on the server (`src/server/`); the key never reaches the browser.
+
+| Endpoint | What for |
+| --- | --- |
+| `/onchain/networks/solana/tokens/multi/{addresses}` | Token names, symbols and today's price, up to 30 tokens per call |
+| `/onchain/networks/solana/tokens/{address}/pools` | The most liquid pools for each token |
+| `/onchain/networks/solana/pools/{pool}/ohlcv/hour` | Hourly candles, so each payment gets the price of the hour it landed, falling back across pools and never using a pool younger than the payment |
+| `/coins/usd-coin/market_chart/range` | USDC in the chosen currency and in USD by day, which gives that day's exchange rate |
+| `/simple/supported_vs_currencies` | Used once to choose the 45 national currencies offered |
+
+A payment with no trustworthy price says "No price" and is left out of totals; nothing is guessed. Responses are cached with Next.js `use cache` (closed candles forever, open ones for minutes), so repeat scans and the public check page cost little.
+
+## How Solana is used
+
+- **Reading:** the wallet's history is read in the visitor's browser through a small relay (`/api/rpc`) that forwards only read methods and the one send method, to a private RPC.
+- **Finding income:** `src/lib/payments.ts` reads balance changes in each transaction: tokens or SOL in, nothing out, not a swap.
+- **Stamping:** the owner signs a Memo program transaction: `earned:v1 f=<sha256> c=<currency> p=<days> t=<end> l=<local total> u=<usd cents> n=<count>`. The fingerprint covers chain facts only (wallet, period, and each counted payment's signature, mint, raw amount and time), so it can be checked for as long as Solana exists.
+- **Checking:** `/v/<signature>` reads the stamp, confirms the wallet that signed it is the wallet it covers, reads the payments again, compares the fingerprint, and re-prices the totals with CoinGecko (within 2%, since a candle can be revised).
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local   # then fill in the values
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | |
+| --- | --- |
+| `COINGECKO_API_KEY` | A CoinGecko API key |
+| `COINGECKO_PLAN` | `demo` or `pro` |
+| `SOLANA_RPC_URL` | A Solana mainnet RPC URL (server only), e.g. Helius |
+| `NEXT_PUBLIC_SITE_URL` | Where the site lives, for links |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm test        # domain logic: pricing, payments, valuation, fingerprint, CSV
+pnpm lint
+pnpm typecheck
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Next.js 16, React 19, Tailwind 4, `@solana/web3.js` and the Solana wallet adapter. Price data provided by [CoinGecko](https://www.coingecko.com).

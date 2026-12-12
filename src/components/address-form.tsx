@@ -4,10 +4,12 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { isSolanaAddress } from "@/lib/address";
 
-export function AddressForm({ initial = "" }: { initial?: string }) {
+/** Paste a wallet, go to its payslip. `tone="blue"` for the blue hero field. */
+export function AddressForm({ initial = "", tone = "paper", id = "address" }: { initial?: string; tone?: "blue" | "paper"; id?: string }) {
   const router = useRouter();
   const [value, setValue] = useState(initial);
   const [error, setError] = useState<string | null>(null);
+  const onBlue = tone === "blue";
 
   return (
     <form
@@ -16,39 +18,39 @@ export function AddressForm({ initial = "" }: { initial?: string }) {
         e.preventDefault();
         const address = value.trim();
         if (!isSolanaAddress(address)) {
-          setError("That doesn't look like a Solana wallet address. It should be 32 to 44 letters and numbers.");
+          setError("That isn't a Solana wallet address. It should be 32 to 44 letters and numbers.");
           return;
         }
         setError(null);
         router.push(`/w/${address}`);
       }}
     >
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <label htmlFor="address" className="sr-only">
-          Solana wallet address
-        </label>
+      <label htmlFor={id} className={`text-[15px] ${onBlue ? "text-white" : "text-ink"}`}>
+        Your Solana wallet address
+      </label>
+      <div className="flex flex-col sm:flex-row">
         <input
-          id="address"
+          id={id}
           name="address"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
-          placeholder="Paste a Solana wallet address"
+          placeholder="Paste the address you get paid to"
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? "address-error" : undefined}
-          className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-4 py-3 font-mono text-sm placeholder:font-sans placeholder:text-muted focus:border-foreground focus:outline-none"
+          aria-describedby={error ? `${id}-error` : undefined}
+          className="min-w-0 flex-1 bg-paper px-4 py-4 text-[16px] text-ink placeholder:text-muted focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink"
         />
         <button
           type="submit"
-          className="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-background hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          className={`px-6 py-4 text-[16px] font-semibold transition-[transform,background-color] duration-150 active:scale-[0.98] ${onBlue ? "bg-ink text-white hover:bg-navy" : "bg-blue text-white hover:bg-navy"}`}
         >
           Make my payslip
         </button>
       </div>
       {error && (
-        <p id="address-error" role="alert" className="text-sm text-avoid">
+        <p id={`${id}-error`} role="alert" className={`text-[15px] font-medium ${onBlue ? "text-white" : "text-red"}`}>
           {error}
         </p>
       )}

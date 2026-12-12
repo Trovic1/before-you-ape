@@ -1,36 +1,203 @@
 @import "tailwindcss";
 
+/* Earned: official stationery. Paper, ink, stamp-pad blue, rubber-stamp red. */
 :root {
-  --background: #0b0d10;
-  --surface: #14181d;
-  --border: #262c34;
-  --foreground: #ecedef;
-  --muted: #9aa3ad;
-  --ok: #22c55e;
-  --careful: #f59e0b;
-  --avoid: #ef4444;
-  --accent: #a3e635;
+  --paper: #ffffff;
+  --surface: #f3f3f3;
+  --frame: #f3f4f9; /* app chrome: one low-chroma step of the blue */
+  --edge: #e6e7ec;
+  --rule: #eef0f3;
+  --ink: #0a0a0a;
+  --muted: #5f6066;
+  --blue: #2436ff;
+  --blue-ink: #ffffff;
+  --red: #ff3b1f;
+  --navy: #050a5c;
+  --good: #0f7a3a;
+  --warn: #8a5300;
+
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.5rem, 1.3rem + 4vw, 4.5rem);
+
+  --margin: clamp(16px, 2.5vw, 32px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-paper: var(--paper);
   --color-surface: var(--surface);
-  --color-border: var(--border);
-  --color-foreground: var(--foreground);
+  --color-frame: var(--frame);
+  --color-edge: var(--edge);
+  --color-rule: var(--rule);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-ok: var(--ok);
-  --color-careful: var(--careful);
-  --color-avoid: var(--avoid);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-blue: var(--blue);
+  --color-red: var(--red);
+  --color-navy: var(--navy);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-instrument-sans);
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--step-body);
+  line-height: 1.5;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.display {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--blue-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Entrances: parts of a section rise in, staggered. Content stays visible without script. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Signature move: the hero payslip opens like a shutter. */
+@keyframes shutter {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.shutter {
+  animation: shutter 1.1s var(--ease-out) 0.15s both;
+}
+.shutter > * {
+  animation: settle 1.1s var(--ease-out) 0.15s both;
+}
+
+/* The proof band's names drift left. */
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.drift {
+  animation: drift 40s linear infinite;
+}
+
+/* The rubber stamp lands. */
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-8deg) scale(1.8);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+.stamp-in {
+  animation: stamp 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.rise {
+  animation: rise 0.6s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .drift {
+    animation: none;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+}
+
+/* Chart bars grow from their base once. */
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+.grow-bar {
+  transform-origin: bottom;
+  animation: grow-y 0.7s var(--ease-out) both;
+}
+.grow-x {
+  transform-origin: left;
+  animation: grow-x 0.7s var(--ease-out) both;
 }

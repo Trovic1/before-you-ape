@@ -12,7 +12,8 @@ async function Statement({ params }: { params: Promise<{ address: string }> }) {
   if (!isSolanaAddress(address)) {
     return (
       <div className="flex flex-col gap-4">
-        <p role="alert" className="text-avoid">
+        <h1 className="display text-[44px] leading-none">Check the address</h1>
+        <p role="alert" className="text-[16px] text-red">
           That doesn&apos;t look like a Solana wallet address.
         </p>
         <AddressForm initial={address} />
@@ -24,14 +25,16 @@ async function Statement({ params }: { params: Promise<{ address: string }> }) {
 
 export default function Page({ params }: PageProps<"/w/[address]">) {
   return (
-    <div className="flex flex-1 flex-col">
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-6">
-        <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+    <div className="flex flex-1 flex-col bg-frame">
+      <div className="bg-frame">
+        <SiteHeader action="New payslip" />
+      </div>
+      <main className="mx-auto w-full max-w-[1088px] flex-1 px-[var(--margin)] pb-24 pt-8 sm:pt-12">
+        <Suspense fallback={<p className="text-[15px] text-muted">Loading…</p>}>
           <Statement params={params} />
         </Suspense>
       </main>
-      <SiteFooter />
+      <SiteFooter compact />
     </div>
   );
 }

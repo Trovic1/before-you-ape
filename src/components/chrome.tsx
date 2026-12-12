@@ -1,33 +1,78 @@
 import Link from "next/link";
 
-export function SiteHeader() {
+const REPO = "https://github.com/Trovic1/before-you-ape";
+
+/** The site bar. `tone="blue"` sits on the blue hero field; `paper` on white. */
+export function SiteHeader({
+  tone = "paper",
+  action = "Make my payslip",
+}: {
+  tone?: "blue" | "paper";
+  action?: string | null;
+}) {
+  const onBlue = tone === "blue";
   return (
-    <header className="mx-auto flex w-full max-w-2xl items-center justify-between px-4 py-4 print:hidden">
-      <Link href="/" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
-        <span aria-hidden className="grid size-6 place-items-center rounded-md bg-accent text-xs font-bold text-background">
-          E
-        </span>
+    <header
+      className={`relative z-10 flex items-center justify-between gap-4 px-[var(--margin)] py-4 print:hidden ${onBlue ? "text-white" : "text-ink"}`}
+    >
+      <Link href="/" className="display text-[32px] leading-none">
         Earned
       </Link>
+      <nav aria-label="Main" className="flex items-center gap-5 text-[15px]">
+        <Link href="/#how" className="hidden underline-offset-4 hover:underline sm:inline">
+          How it works
+        </Link>
+        <Link href="/#faq" className="hidden underline-offset-4 hover:underline sm:inline">
+          Questions
+        </Link>
+        {action && (
+          <Link
+            href="/#start"
+            className={`px-4 py-2 font-semibold transition-transform active:scale-[0.97] ${onBlue ? "bg-ink text-white hover:bg-navy" : "bg-blue text-white hover:bg-navy"}`}
+          >
+            {action}
+          </Link>
+        )}
+      </nav>
     </header>
   );
 }
 
 export function CoinGeckoAttribution({ className = "" }: { className?: string }) {
   return (
-    <p className={`text-xs text-muted ${className}`}>
+    <p className={`text-[13px] text-muted ${className}`}>
       Prices:{" "}
-      <a href="https://www.coingecko.com" target="_blank" rel="noopener" className="underline hover:text-foreground">
+      <a href="https://www.coingecko.com" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-ink">
         Data provided by CoinGecko
       </a>
     </p>
   );
 }
 
-export function SiteFooter() {
+/** The red close: the name returns at full width. */
+export function SiteFooter({ compact = false }: { compact?: boolean }) {
   return (
-    <footer className="mx-auto w-full max-w-2xl px-4 py-6 text-xs text-muted print:hidden">
-      Proof of income, not tax or financial advice.
+    <footer className="overflow-hidden bg-red px-[var(--margin)] pb-6 pt-14 text-ink print:hidden">
+      <div className="flex flex-col gap-6 text-[15px] sm:flex-row sm:items-end sm:justify-between">
+        <p className="max-w-md">
+          Proof of income for people paid on Solana. Not tax or financial advice.
+        </p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <li>
+            <a href="https://www.coingecko.com" target="_blank" rel="noopener" className="underline underline-offset-4">
+              Data provided by CoinGecko
+            </a>
+          </li>
+          <li>
+            <a href={REPO} target="_blank" rel="noopener" className="underline underline-offset-4">
+              Source on GitHub
+            </a>
+          </li>
+        </ul>
+      </div>
+      <p aria-hidden className={`display mt-10 ${compact ? "text-[18vw] sm:text-[12vw]" : "text-[37vw]"} -ml-[0.04em] leading-[0.72]`}>
+        Earned
+      </p>
     </footer>
   );
 }

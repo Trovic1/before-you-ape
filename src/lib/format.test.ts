@@ -24,3 +24,12 @@ describe("format", () => {
     expect(shortAddress(null)).toBe("Unknown");
   });
 });
+
+describe("formatMoney across currencies", () => {
+  it("uses each currency's own minor units", () => {
+    expect(formatMoney(12.5, "jpy")).toBe("¥13");
+    expect(formatMoney(12.5, "eur")).toBe("€12.50");
+    expect(formatMoney(1234.56, "gbp")).toBe("£1,235");
+    expect(formatMoney(0.125, "kwd")).toMatch(/^KWD\s0\.125$/);
+  });
+});

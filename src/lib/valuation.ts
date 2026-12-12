@@ -1,34 +1,7 @@
 import type { Payment } from "./payments";
 
-/** Local currencies CoinGecko can price USDC in, shown in the currency picker. */
-export const CURRENCIES = {
-  usd: "US dollar",
-  ngn: "Nigerian naira",
-  inr: "Indian rupee",
-  php: "Philippine peso",
-  idr: "Indonesian rupiah",
-  vnd: "Vietnamese dong",
-  pkr: "Pakistani rupee",
-  bdt: "Bangladeshi taka",
-  zar: "South African rand",
-  brl: "Brazilian real",
-  mxn: "Mexican peso",
-  ars: "Argentine peso",
-  try: "Turkish lira",
-  uah: "Ukrainian hryvnia",
-  eur: "Euro",
-  gbp: "British pound",
-  cad: "Canadian dollar",
-  aud: "Australian dollar",
-  jpy: "Japanese yen",
-  krw: "South Korean won",
-} as const;
+export { CURRENCIES, CURRENCY_CODES, currencyName, isCurrency, type Currency } from "./currencies";
 
-export type Currency = keyof typeof CURRENCIES;
-
-export function isCurrency(v: string): v is Currency {
-  return Object.hasOwn(CURRENCIES, v);
-}
 
 /** Payments worth less than this at receipt are left out by default (dust, spam). */
 export const MIN_DEFAULT_USD = 1;

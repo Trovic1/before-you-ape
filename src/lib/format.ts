@@ -6,8 +6,8 @@ export function formatMoney(n: number | null, currency: Currency | "usd"): strin
     style: "currency",
     currency: currency.toUpperCase(),
     currencyDisplay: "narrowSymbol",
-    maximumFractionDigits: Math.abs(n) >= 1000 ? 0 : 2,
-    minimumFractionDigits: 0,
+    // Whole units from 1,000 up; below that, the currency's own minor units (none for yen or won).
+    ...(Math.abs(n) >= 1000 ? { maximumFractionDigits: 0 } : {}),
   }).format(n);
 }
 

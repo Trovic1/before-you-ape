@@ -16,7 +16,8 @@ connects a Solana wallet. The app:
    received tokens or SOL and sent nothing back. Swaps are excluded; users can
    untick anything that is not income.
 2. Values each payment at the hour it arrived, in USD and a local currency
-   (NGN, INR, KES, ...), using CoinGecko onchain pool candles for long-tail
+   (any of the 45 national currencies CoinGecko prices USDC in, auto-detected
+   from the browser; e.g. NGN, EUR, JPY, CHF), using CoinGecko onchain pool candles for long-tail
    tokens and USDC's price in that currency for the exchange rate. Shows
    today's value next to it.
 3. Builds a monthly statement (totals by month, token and sender, each line

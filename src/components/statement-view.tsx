@@ -1,15 +1,10 @@
 "use client";
 
 import { Connection } from "@solana/web3.js";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { scanPayments, type ScanProgress, type ScanResult } from "@/lib/chain";
 import { buildStatement, includedLines, lineKey } from "@/lib/statement";
-import {
-  CURRENCIES,
-  isCurrency,
-  type Currency,
-  type ValuedPayment,
-} from "@/lib/valuation";
+import type { Currency, ValuedPayment } from "@/lib/valuation";
 import {
   formatAmount,
   formatDate,
@@ -21,39 +16,14 @@ import {
   solscanTx,
 } from "@/lib/format";
 import { CoinGeckoAttribution } from "./chrome";
-
-const CURRENCY_KEY = "earned:currency";
+import { CurrencySelect } from "./currency-select";
+import { useCurrency } from "./use-currency";
 
 type Phase =
   | { kind: "scanning"; progress: ScanProgress | null }
   | { kind: "pricing" }
   | { kind: "ready" }
   | { kind: "error"; message: string };
-
-/** The currency picked last time, kept in localStorage. */
-function subscribeCurrency(cb: () => void) {
-  window.addEventListener("storage", cb);
-  window.addEventListener(CURRENCY_KEY, cb);
-  return () => {
-    window.removeEventListener("storage", cb);
-    window.removeEventListener(CURRENCY_KEY, cb);
-  };
-}
-
-function useCurrency(): [Currency, (c: string) => void] {
-  const stored = useSyncExternalStore(
-    subscribeCurrency,
-    () => localStorage.getItem(CURRENCY_KEY),
-    () => null,
-  );
-  const currency: Currency = stored && isCurrency(stored) ? stored : "ngn";
-  const set = (c: string) => {
-    if (!isCurrency(c)) return;
-    localStorage.setItem(CURRENCY_KEY, c);
-    window.dispatchEvent(new Event(CURRENCY_KEY));
-  };
-  return [currency, set];
-}
 
 async function fetchValues(
   scan: ScanResult,
@@ -195,20 +165,7 @@ export function StatementView({ address }: { address: string }) {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 print:hidden">
-          <label className="flex items-center gap-2 text-[14px] text-muted">
-            Show in
-            <select
-              value={currency}
-              onChange={(e) => pickCurrency(e.target.value)}
-              className="h-10 rounded-md border border-edge bg-paper px-2 text-[15px] text-ink focus-visible:outline-blue"
-            >
-              {Object.entries(CURRENCIES).map(([code, name]) => (
-                <option key={code} value={code}>
-                  {code.toUpperCase()} · {name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <CurrencySelect value={currency} onChange={pickCurrency} />
           <button
             onClick={() => window.print()}
             disabled={!ready || lines.length === 0}

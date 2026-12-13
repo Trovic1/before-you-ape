@@ -1,3 +1,4 @@
+import { PrintWatermark } from "./watermark";
 import { currencyName, type Currency } from "@/lib/currencies";
 import { formatAmount, formatDate, formatMoney, formatMonth, formatTime, shortAddress } from "@/lib/format";
 import type { MonthRow, PayerNames, PeriodDays, Statement } from "@/lib/statement";
@@ -45,6 +46,13 @@ export function PrintPayslip({
   const name = (a: string | null) => (a && names[a]) || shortAddress(a);
   return (
     <article className="hidden text-[10pt] leading-snug text-ink print:block">
+      {!stampSignature && <PrintWatermark />}
+      {!stampSignature && (
+        <p className="mb-4 bg-red/10 px-3 py-2 text-[9pt] font-semibold text-red" style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}>
+          Unverified preview. This payslip has not been stamped by the wallet it covers, so it does not prove the
+          wallet belongs to the person named.
+        </p>
+      )}
       <header className="flex items-start justify-between gap-6">
         <div>
           <p className="display text-[30pt] leading-none">Payslip</p>
@@ -159,8 +167,9 @@ export function PrintPayslip({
             </>
           ) : (
             <p className="mt-1">
-              Not stamped yet. Every payment above can still be looked up by its transaction on any Solana explorer,
-              such as solscan.io.
+              Not stamped, so this is a preview only: anyone can make one for any wallet. Ask the wallet owner for a
+              stamped copy, which carries a check link. Every payment above can still be looked up on any Solana
+              explorer, such as solscan.io.
             </p>
           )}
           {facts && <p className="mt-2 break-all text-[8pt] text-muted">Fingerprint (SHA-256): {facts}</p>}

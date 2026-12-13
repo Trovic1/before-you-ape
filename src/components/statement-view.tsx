@@ -30,6 +30,7 @@ import type { Currency, ValuedPayment } from "@/lib/valuation";
 import { CoinGeckoAttribution } from "./chrome";
 import { CurrencySelect } from "./currency-select";
 import { PrintPayslip } from "./print-payslip";
+import { ScreenWatermark } from "./watermark";
 import { Stamp } from "./stamp";
 import { StampButton, StampLink, Wallets } from "./stamp-panel";
 import { useCurrency } from "./use-currency";
@@ -211,7 +212,8 @@ function Statement({ address }: { address: string }) {
         />
       )}
 
-      <div className="flex flex-col print:hidden">
+      <div className="relative flex flex-col print:hidden">
+        {ready && scan && !stampSignature && <ScreenWatermark />}
         {/* Title row */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
@@ -225,6 +227,11 @@ function Statement({ address }: { address: string }) {
               {scan ? `${formatDate(from)} to ${formatDate(to)}` : "Last 6 months"} · read from Solana · priced by
               CoinGecko
             </p>
+            {ready && scan && !stampSignature && (
+              <p className="mt-2 text-[14px] font-semibold text-red">
+                Unverified preview. Stamp it with this wallet to make it proof.
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <label className="flex items-center gap-2 text-[14px] text-muted">

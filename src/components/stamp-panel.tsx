@@ -120,7 +120,7 @@ export function StampButton({
         <div
           role={step.kind === "error" ? "alert" : "dialog"}
           aria-label="Stamp on Solana"
-          className="absolute right-0 top-12 z-20 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-edge bg-paper p-4 text-[15px] shadow-[0_12px_32px_rgba(10,10,10,0.14)]"
+          className="absolute right-0 top-12 z-30 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-edge bg-paper p-4 text-[15px] shadow-[0_12px_32px_rgba(10,10,10,0.14)]"
         >
           {step.kind === "choose" && (
             <>

@@ -43,3 +43,8 @@ next-env.d.ts
 
 # design inspector output
 .taste-skill/inspect*/
+
+# Local working notes
+CLAUDE.md
+AGENTS.md
+.taste-skill/

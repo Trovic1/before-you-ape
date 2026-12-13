@@ -1,4 +1,12 @@
-# Paystub: proof of pay for people paid in crypto
+# Paystub
+
+**Proof of pay for people paid in crypto.** Turn a Solana wallet into a payslip in your own currency, priced by CoinGecko and stamped on Solana so anyone can check it.
+
+[Live app](https://paystub-sol.vercel.app) · [How it works](#how-coingecko-api-is-used) · [Run it locally](#run-it)
+
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white) ![Solana](https://img.shields.io/badge/Solana-mainnet-9945FF?logo=solana&logoColor=white) ![CoinGecko API](https://img.shields.io/badge/Data-CoinGecko%20API-8DC63F) ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
+
+## Why
 
 Freelancers, bounty winners and grantees paid on Solana still have to prove an income to a landlord, a bank or a visa office, in their own currency. Paystub turns a wallet into a payslip:
 
@@ -43,6 +51,8 @@ A payment with no trustworthy price says "No price" and is left out of totals; n
 
 ## Run it
 
+Needs Node.js 22+ and pnpm.
+
 ```bash
 pnpm install
 cp .env.example .env.local   # then fill in the values
@@ -62,4 +72,22 @@ pnpm lint
 pnpm typecheck
 ```
 
-Built with Next.js 16, React 19, Tailwind 4, `@solana/web3.js` and the Solana wallet adapter. Price data provided by [CoinGecko](https://www.coingecko.com).
+## Project structure
+
+```
+src/
+  app/            pages: home, payslip (/w/[address]), public check (/v/[signature]), API routes
+  components/     payslip screen, PDF layout, stamp button, currency picker
+  lib/            pure, tested logic: payments, pricing, valuation, statement, fingerprint
+  lib/coingecko/  typed CoinGecko client with zod schemas
+  server/         server-only wiring: API key, caching
+docs/screenshots/ images used in this README
+```
+
+## Built with
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, `@solana/web3.js`, the Solana wallet adapter, zod and Vitest. Price data provided by [CoinGecko](https://www.coingecko.com).
+
+## License
+
+[MIT](LICENSE)
